@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsefetch"
+version = "0.1.0"
+description = "Production-grade NSE data engine for Python. Cache-first, circuit-protected, async-ready."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+  {name = "Harsh Kumar Rai", email = "harshkumarrai@protonmail.com"},
+]
+keywords = [
+  "nse", "nse-india", "stock", "market", "india", "finance",
+  "trading", "options", "derivatives", "equity", "algotrading",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "curl-cffi>=0.11,<1",
+  "httpx>=0.27,<1",
+  "pydantic>=2,<3",
+  "pydantic-settings>=2,<3",
+  "redis>=5,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.23,<1",
+  "ruff>=0.4,<1",
+  "build>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/harsh-kumar-rai/nsefetch"
+Repository = "https://github.com/harsh-kumar-rai/nsefetch"
+Issues = "https://github.com/harsh-kumar-rai/nsefetch/issues"
+Changelog = "https://github.com/harsh-kumar-rai/nsefetch/blob/main/CHANGELOG.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+  "E501",    # line length handled by formatter
+  "UP042",   # StrEnum migration — behaviour change, not a bug
+  "UP046",   # Generic[T] syntax — Python 3.12 only, keep compatible
+  "SIM102",  # nested if — readability preference, not a bug
+  "SIM108",  # ternary operator — readability preference
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nsefetch"]

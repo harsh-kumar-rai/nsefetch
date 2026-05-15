@@ -1,0 +1,69 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Local dependency inspection dirs (internal tooling)
+.deps/
+.review_deps/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Packaging / build
+*.egg-info/
+dist/
+build/
+*.egg
+MANIFEST
+.eggs/
+
+# PyPI / setuptools
+pip-wheel-metadata/
+*.whl
+
+# pytest
+.pytest_cache/
+.cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# mypy / pyright / ruff
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyright/
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Docs build
+docs/site/
+site/
