@@ -222,23 +222,6 @@ NSEFETCH_LIVE_PROBE_ENABLED=1 python -m nsefetch.live_probe --all
 
 ---
 
-## Why nsefetch?
-
-| Feature | nsefetch | nsetools | nselib | jugaad-data |
-|---|---|---|---|---|
-| Typed Pydantic responses | ✅ | ❌ | ❌ | ❌ |
-| Circuit breaker | ✅ | ❌ | ❌ | ❌ |
-| Redis-backed cache | ✅ | ❌ | ❌ | ❌ |
-| Rate limiting (GCRA) | ✅ | ❌ | ❌ | ❌ |
-| Async API | ✅ | ❌ | ❌ | ❌ |
-| Option chain + expiries | ✅ | partial | partial | ❌ |
-| Stale-cache fallback | ✅ | ❌ | ❌ | ❌ |
-| Request coalescing | ✅ | ❌ | ❌ | ❌ |
-| Test suite (131 tests) | ✅ | minimal | minimal | minimal |
-| Active maintenance | ✅ | ⚠️ stale | ⚠️ stale | ⚠️ stale |
-
----
-
 ## Contributing
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions, coding standards, and PR guidelines.
